@@ -1,0 +1,270 @@
+/* Tampilan Pencatat Pengeluaran — desain bersih & responsif */
+/* --- 1. RESET & DASAR --- */
+/* Hapus margin/padding bawaan browser, pakai border-box */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Gaya dasar seluruh halaman */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f0f2f5;
+  color: #333;
+  min-height: 100vh;
+}
+
+/* --- 2. PEMBUNGKUS HALAMAN --- */
+/* Pusatkan konten dengan lebar maksimum */
+.page-wrapper {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 30px 16px 60px;
+}
+
+/* --- 3. KARTU UTAMA --- */
+/* Kotak putih utama dengan bayangan */
+.app-card {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+/* Judul di bagian atas kartu */
+.app-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #333;
+  text-align: center;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid #eee;
+}
+
+/* --- 4. TAMPILAN SALDO --- */
+/* Area saldo total */
+.balance-section {
+  text-align: center;
+  padding: 24px 24px 20px;
+  border-bottom: 1px solid #eee;
+}
+
+/* Label kecil "TOTAL SALDO" */
+.balance-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #999;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+/* Angka saldo besar berwarna biru */
+.balance-amount {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #2196f3;
+}
+
+/* --- 5. FORM INPUT --- */
+/* Area form tambah transaksi */
+.form-section {
+  padding: 20px 24px 24px;
+  border-bottom: 1px solid #eee;
+}
+
+/* Judul tiap seksi */
+.section-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 14px;
+}
+
+/* Grup label + input */
+.form-group {
+  margin-bottom: 12px;
+}
+
+/* Label di atas input */
+.form-group label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #555;
+  margin-bottom: 5px;
+}
+
+/* Gaya input teks, angka, dan dropdown */
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  color: #333;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+/* Border biru saat input difokus */
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #2196f3;
+}
+
+/* Tombol tambah transaksi */
+.btn-add {
+  width: 100%;
+  padding: 11px;
+  background-color: #2196f3;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 4px;
+  transition: background-color 0.2s;
+}
+
+/* Warna lebih gelap saat tombol di-hover */
+.btn-add:hover {
+  background-color: #1976d2;
+}
+
+/* --- 6. KOTAK ERROR --- */
+/* Pesan error merah — tersembunyi sampai class "visible" ditambah JS */
+.error-box {
+  background: #fff0f0;
+  border: 1px solid #f5c6c6;
+  border-radius: 6px;
+  padding: 9px 12px;
+  font-size: 0.85rem;
+  color: #c0392b;
+  margin-bottom: 12px;
+  display: none;
+}
+
+/* Tampilkan error */
+.error-box.visible {
+  display: block;
+}
+
+/* --- 7. BARIS BAWAH (Transaksi + Grafik) --- */
+/* Dua kolom berjajar */
+.bottom-row {
+  display: flex;
+  gap: 0;
+}
+
+/* Tiap panel mengambil lebar yang sama */
+.panel {
+  flex: 1;
+  padding: 20px 24px;
+  min-width: 0;
+}
+
+/* Garis pemisah antara daftar & grafik */
+.transactions-panel {
+  border-right: 1px solid #eee;
+}
+
+/* Pesan saat belum ada data */
+.empty-msg {
+  font-size: 0.85rem;
+  color: #aaa;
+  text-align: center;
+  padding: 10px 0;
+}
+
+/* --- 8. DAFTAR TRANSAKSI --- */
+/* Kotak daftar bisa di-scroll */
+.transaction-list {
+  max-height: 300px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Gaya scrollbar tipis */
+.transaction-list::-webkit-scrollbar { width: 4px; }
+.transaction-list::-webkit-scrollbar-thumb {
+  background: #ddd;
+  border-radius: 4px;
+}
+
+/* Satu baris transaksi */
+.transaction-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Sisi kiri: nama, jumlah, kategori */
+.item-info { flex: 1; min-width: 0; }
+
+/* Nama item */
+.item-name {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Jumlah dalam Rupiah */
+.item-amount {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #2196f3;
+  margin: 2px 0;
+}
+
+/* Label kategori kecil abu-abu */
+.item-category {
+  font-size: 0.75rem;
+  color: #999;
+}
+
+/* Tombol hapus merah */
+.btn-delete {
+  background-color: #e53935;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s;
+}
+
+.btn-delete:hover { background-color: #c62828; }
+
+/* --- 9. GRAFIK --- */
+/* Batasi ukuran grafik agar tidak terlalu besar */
+.chart-wrapper {
+  max-width: 220px;
+  margin: 0 auto 8px;
+}
+
+/* --- 10. RESPONSIF (mobile) --- */
+/* Di layar kecil, panel disusun vertikal */
+@media (max-width: 500px) {
+  .bottom-row { flex-direction: column; }
+  .transactions-panel {
+    border-right: none;
+    border-bottom: 1px solid #eee;
+  }
+  .balance-amount { font-size: 1.8rem; }
+}

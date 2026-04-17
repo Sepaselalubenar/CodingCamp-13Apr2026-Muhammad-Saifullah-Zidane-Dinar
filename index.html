@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pencatat Pengeluaran</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js — library untuk membuat grafik -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- CSS tampilan -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Pembungkus seluruh halaman -->
+  <div class="page-wrapper">
+
+    <!-- Kartu utama aplikasi -->
+    <div class="app-card">
+
+      <!-- Judul aplikasi -->
+      <h1 class="app-title">Pencatat Pengeluaran &amp; Anggaran</h1>
+
+      <!-- Tampilan saldo total -->
+      <div class="balance-section">
+        <p class="balance-label">TOTAL SALDO</p>
+        <p class="balance-amount" id="totalBalance">Rp 0</p>
+      </div>
+
+      <!-- Form tambah transaksi -->
+      <div class="form-section">
+        <h2 class="section-title">Tambah Transaksi</h2>
+
+        <!-- Kotak error — tersembunyi sampai ada kesalahan input -->
+        <div class="error-box" id="errorBox">Harap isi semua kolom!</div>
+
+        <div class="form-group">
+          <label for="itemName">Nama Item</label>
+          <input type="text" id="itemName" placeholder="Contoh: Kopi" autocomplete="off" />
+        </div>
+
+        <div class="form-group">
+          <label for="amount">Jumlah (Rp)</label>
+          <input type="number" id="amount" placeholder="Contoh: 15000" min="1" step="1" />
+        </div>
+
+        <div class="form-group">
+          <label for="category">Kategori</label>
+          <select id="category">
+            <option value="">Pilih kategori...</option>
+            <option value="Food">Makanan</option>
+            <option value="Transport">Transportasi</option>
+            <option value="Fun">Hiburan</option>
+          </select>
+        </div>
+
+        <button class="btn-add" onclick="addTransaction()">Tambah Transaksi</button>
+      </div>
+
+      <!-- Bagian bawah: daftar transaksi & grafik berdampingan -->
+      <div class="bottom-row">
+
+        <!-- Daftar transaksi -->
+        <div class="panel transactions-panel">
+          <h2 class="section-title">Transaksi</h2>
+          <div class="transaction-list" id="transactionList">
+            <p class="empty-msg" id="listEmpty">Belum ada transaksi.</p>
+          </div>
+        </div>
+
+        <!-- Grafik pie per kategori -->
+        <div class="panel chart-panel">
+          <h2 class="section-title">Pengeluaran per Kategori</h2>
+          <div class="chart-wrapper">
+            <canvas id="spendingChart"></canvas>
+          </div>
+          <p class="empty-msg" id="chartEmpty">Belum ada data.</p>
+        </div>
+
+      </div><!-- /bottom-row -->
+
+    </div><!-- /app-card -->
+  </div><!-- /page-wrapper -->
+
+  <!-- File JavaScript utama -->
+  <script src="js/app.js"></script>
+</body>
+</html>
